@@ -103,11 +103,16 @@ jobs:
         shell: pwsh
         run: |
           $env:PATH = "$env:SystemRoot\System32;$env:SystemRoot"
-          ./package/simu.exe --help
-          if ($LASTEXITCODE -ne 0) { throw 'Simulator startup check failed' }
+          $process = Start-Process -FilePath "$PWD/package/simu.exe" -ArgumentList '--help' -PassThru -WindowStyle Hidden -RedirectStandardOutput "$PWD/simu-stdout.txt" -RedirectStandardError "$PWD/simu-stderr.txt"
+          $finished = $process.WaitForExit(20000)
+          if (!$finished) { Stop-Process -Id $process.Id -Force }
+          Get-Content simu-stdout.txt, simu-stderr.txt
+          if (!$finished) { throw 'Simulator did not exit within 20 seconds' }
+          if ($process.ExitCode -ne 0) { throw "Simulator startup failed: $($process.ExitCode)" }
       - uses: actions/upload-artifact@v7
+        if: ${{ always() && hashFiles('package/simu.exe') != '' }}
         with:
-          name: x10s-ui-switch-2.12.6-windows-simulator
+          name: x10s-ui-switch-2.12.6-windows-simulator-diagnostic
           path: package/
           if-no-files-found: error
           retention-days: 14
