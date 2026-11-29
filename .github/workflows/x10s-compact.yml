@@ -45,7 +45,9 @@ jobs:
           retention-days: 14
 
   windows-simulator:
-    runs-on: windows-latest
+    # Keep VS 2022 headers compatible with the runner's LLVM 20 code generator.
+    # windows-latest may move to a newer MSVC STL requiring a newer Clang.
+    runs-on: windows-2022
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
