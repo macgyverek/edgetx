@@ -62,7 +62,7 @@ void RadioGpsTool::buildBody(Window* window)
   // QR_SZ), so it can never overlap them whatever the screen size.
   coord_t labelY = PAD_LARGE;
   coord_t labelH = getFontHeight(FONT(L));
-  coord_t bottomY = window->height() - EdgeTxStyles::UI_ELEMENT_HEIGHT - PAD_LARGE * 2;
+  coord_t bottomY = window->height() - EdgeTxStyles::UI_ELEMENT_HEIGHT() - PAD_LARGE * 2;
 
   coord_t qrAreaY = labelY + labelH + PAD_LARGE;
   coord_t qrAreaH = bottomY - PAD_LARGE - qrAreaY;

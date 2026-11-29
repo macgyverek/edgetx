@@ -2737,7 +2737,7 @@ class LvglDialog : public BaseDialog
     onClose(std::move(onClose)),
     periodicRefresh(std::move(periodicRefresh))
   {
-    form->setHeight(h - EdgeTxStyles::UI_ELEMENT_HEIGHT);
+    form->setHeight(h - EdgeTxStyles::UI_ELEMENT_HEIGHT());
   }
 
   Window *getBody() { return form; }
@@ -2907,7 +2907,7 @@ void LvglWidgetChoice::clearRefs(lua_State *L)
 
 void LvglWidgetChoice::build(lua_State *L)
 {
-  if (h == LV_SIZE_CONTENT) h = EdgeTxStyles::UI_ELEMENT_HEIGHT;
+  if (h == LV_SIZE_CONTENT) h = EdgeTxStyles::UI_ELEMENT_HEIGHT();
   auto c = new Choice(
       lvglManager->getCurrentParent(), {x, y, w, h}, values, 0, values.size() - 1,
       [=]() { return pcallGetIntVal(L, getFunction) - 1; },
