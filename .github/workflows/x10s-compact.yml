@@ -92,7 +92,13 @@ jobs:
           mapfile -t simulators < <(find build/x10s-compact -name simu.exe)
           test "${#simulators[@]}" -eq 1
           cp "${simulators[0]}" package/simu.exe
-          ldd package/simu.exe | tee runtime-dependencies.txt
+          # sdl2-compat loads SDL3 dynamically, so ldd(simu.exe) does not list it.
+          runtime_targets=(package/simu.exe)
+          if test -f /ucrt64/bin/SDL3.dll; then
+            cp /ucrt64/bin/SDL3.dll package/
+            runtime_targets+=(/ucrt64/bin/SDL3.dll)
+          fi
+          for target in "${runtime_targets[@]}"; do ldd "$target"; done | tee runtime-dependencies.txt
           if grep -q 'not found' runtime-dependencies.txt; then exit 1; fi
           while read -r dll; do cp "$dll" package/; done < <(
             awk '/=> \/ucrt64\/bin\// {print $3}' runtime-dependencies.txt | sort -u
