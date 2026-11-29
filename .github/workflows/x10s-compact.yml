@@ -1,8 +1,8 @@
-name: X10S UI Style Switch
+name: X10S UI Style Switch 2.12.6
 
 on:
   push:
-    branches: [feature/x10s-ui-style-switch]
+    branches: [feature/x10s-ui-style-switch-2.12.6]
     paths:
       - 'radio/**'
       - 'cmake/**'
@@ -36,7 +36,7 @@ jobs:
         run: ./tools/build-gh.sh
       - uses: actions/upload-artifact@v7
         with:
-          name: x10s-ui-switch-firmware
+          name: x10s-ui-switch-2.12.6-firmware
           path: |
             *.bin
             fw.json
@@ -99,6 +99,7 @@ jobs:
           )
           cp LICENSE package/
       - name: Check packaged executable without build tools on PATH
+        timeout-minutes: 2
         shell: pwsh
         run: |
           $env:PATH = "$env:SystemRoot\System32;$env:SystemRoot"
@@ -106,7 +107,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Simulator startup check failed' }
       - uses: actions/upload-artifact@v7
         with:
-          name: x10s-ui-switch-windows-simulator
+          name: x10s-ui-switch-2.12.6-windows-simulator
           path: package/
           if-no-files-found: error
           retention-days: 14
