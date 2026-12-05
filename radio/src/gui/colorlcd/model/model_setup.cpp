@@ -349,7 +349,9 @@ static SetupLineDef setupLines[] = {
 
 void ModelSetupPage::build(Window * window)
 {
-  coord_t y = SetupLine::showLines(window, 0, SubPage::EDT_X, padding, setupLines, DIM(setupLines));
+  // Save 6 px across the three rows so the compact setup grid fits on X10S.
+  const coord_t lineGap = compactUiEnabled() ? PAD_SMALL - PAD_TINY : padding;
+  coord_t y = SetupLine::showLines(window, 0, SubPage::EDT_X, padding, setupLines, DIM(setupLines), lineGap);
 
   new SetupButtonGroup(window, {0, y, LCD_W - padding * 2, 0}, nullptr, BTN_COLS, PAD_TINY, {
     // Modules
