@@ -1,0 +1,30 @@
+ModelHQ 0.7 — widget Lua dla EdgeTX 2.12.6
+
+Skopiuj WIDGETS/ModelHQ/main.lua na kartę SD lub kartę symulatora.
+Usuń stary main.luac z tego folderu, jeśli istnieje. Uruchom ponownie
+radio/symulator. Po zmianie listy opcji usuń widget z pola i dodaj go
+ponownie, aby wyczyścić poprzednio zapisane ustawienia.
+
+Opcje:
+Native: WŁ. = dokładnie 1:1, wyśrodkowanie i przycięcie większego obrazu.
+        WYŁ. = dopasowanie całego obrazu z zachowaniem proporcji.
+Name: nazwa modelu nad obrazem.
+Tytuł ma stały rozmiar 2 (standardowy); opcja TitleSize została usunięta.
+Tło widgetu jest przezroczyste. Nie ma ustawień tła, koloru tła ani krycia.
+Color: kolor tytułu.
+Icon: sam samolot z ikony Model Settings EdgeTX, bez koła zębatego.
+Line: linia pod nazwą modelu.
+Accent: kolor samolotu i linii.
+
+Na stałe: brak ramki (0 px), Padding 10 px,
+HeaderH 26 px. Fill, FrameCol, Border, TitleSize, Padding i HeaderH
+nie są już dostępne w opcjach. Name wyłącza też ikonę i linię.
+W bardzo małym polu nagłówek lub ikona mogą być ukryte.
+
+Widget pobiera obraz przypisany do modelu z /IMAGES.
+Po podmianie obrazka pod tą samą nazwą uruchom ponownie radio/symulator.
+Nie wymaga nowego firmware ani bootloadera.
+Testy logiki wykonane. Użytkownik potwierdził poprawne działanie wersji 0.7.
+
+Ikona pochodzi z EdgeTX 2.12.6: radio/src/bitmaps/480x272/default_theme/mask_model_setup.png.
+Licencja źródła: GPL-2.0. Dane maski osadzono w main.lua; kolor określa Accent.
