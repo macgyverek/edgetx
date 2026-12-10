@@ -1,9 +1,8 @@
--- ModelHQ 0.7: SD-card widget for EdgeTX 2.12.6 with LVGL.
+-- ModelHQ 0.8: SD-card widget for EdgeTX 2.12.6 with LVGL.
 -- Uses the LVGL file decoder, not Bitmap.open() for display.
--- Native = exact 1:1, centered and clipped; otherwise fit with LVGL scaling.
+-- Native is fixed on: exact 1:1, centered and clipped.
 
 local options = {
-  { "Native", BOOL, 0 },
   { "Name", BOOL, 1 },
   { "Color", COLOR, lcd.RGB(0x222222) },
   { "Icon", BOOL, 1 },
@@ -11,6 +10,7 @@ local options = {
   { "Accent", COLOR, lcd.RGB(0xCF3030) }
 }
 
+local NATIVE = true
 local PADDING, HEADER_HEIGHT = 10, 26
 
 -- Aircraft from EdgeTX mask_model_setup (GPL-2.0); gear excluded using SVG outline.
@@ -146,7 +146,7 @@ local function rebuild(widget)
   local frame = lvgl.box({ x = inset, y = inset + top, w = innerW, h = areaH,
     borderPad = 0, scrollBar = false, scrollDir = lvgl.SCROLL_OFF })
   local iw, ih = innerW, areaH
-  if enabled(widget.options.Native) then
+  if NATIVE then
     iw, ih = widget.imageW, widget.imageH
   end
   lvgl.image(frame, { x = math.floor((innerW - iw) / 2),
